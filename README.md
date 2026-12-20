@@ -10,6 +10,7 @@
 - Embed in (Refactor)
 - HStack
 - .buttonStyle()
+- .frame()
 
 
 ## Keyboard Shortcuts
