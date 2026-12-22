@@ -9,40 +9,45 @@
 // Ctrl + I: Fix indentation
 // Option + Code completion: optional parameters will enter all values when pressing enter
 // Code completion + cmd + right-arrow-key: when there is a right chevron in code completion, it will expand all available combinations of parameters
+// scope: where value is accesible
 
 import SwiftUI
 
 struct ContentView: View {
     // private: limits variable visability, is not shown in any other struct
-    @State private var message = "I Am A Programmer"
+    @State private var message = ""
+    @State private var image = ""
     
     var body: some View {
         VStack {
             Spacer()
             
-            Image(systemName: "swift")
+            Image(systemName: image)
                 .resizable()
                 .scaledToFit()
                 .foregroundStyle(.orange)
-                .frame(width: 200, height: 200)
-            
-            Spacer()
             
             Text(message)
                 .foregroundStyle(.gray)
                 .font(.largeTitle)
                 .fontWeight(.light)
             
-            HStack {
-                // Trailing closure, last part of statement is a closure {}
-                Button("Awesome!") {
-                    // statement in the closure
-                    message = "Awesome!"
-                }
+            Spacer()
+            
+            Button("Press Me!") {
+                // statement in the closure
+                // variables and consts are only accesible in the Button View
+                let message1 = "You are Awesome!"
+                let message2 = "You are Great!"
+                let image1 = "hand.thumbsup"
+                let image2 = "sun.max.fill"
                 
-                Button("Great!") {
-                    // statement in the closure
-                    message = "Great!"
+                if message == message1 {
+                    message = message2
+                    image = image1
+                } else {
+                    message = message1
+                    image = image2
                 }
             }
             .buttonStyle(.borderedProminent)
