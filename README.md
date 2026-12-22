@@ -11,6 +11,8 @@
 - HStack
 - .buttonStyle()
 - .frame()
+- constants vs. variables
+- scope
 
 
 ## Keyboard Shortcuts
